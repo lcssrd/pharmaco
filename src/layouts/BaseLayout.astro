@@ -8,6 +8,7 @@ import policeLatin from '../assets/polices/inter-latin-wght-normal.woff2?url';
 import policeTitres from '../assets/polices/parkinsans-latin-600-normal.woff2?url';
 import MesureAudience from '../components/MesureAudience.astro';
 import { SITE } from '../data/site';
+import { adresseCanonique } from '../lib/adresse-canonique';
 
 interface Props {
     titre: string;
@@ -22,7 +23,7 @@ interface Props {
 
 const { titre, description, ogTitre, ogDescription, ogType, page, classeHtml } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const urlCanonique = new URL(page, Astro.site).href;
+const urlCanonique = adresseCanonique(page, Astro.site);
 ---
 
 <!doctype html>
