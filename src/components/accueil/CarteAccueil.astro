@@ -10,7 +10,7 @@ interface Props {
     theme: ThemeCarte;
     /** Tracé SVG de l'icône (grille 256 × 256) */
     icone: string;
-    /** Délai de l'animation d'apparition, en millisecondes */
+    /** Délai de la carte dans l'entrée animée de l'accueil, en millisecondes */
     delai: number;
     /** Identifiant de la fiche : la pastille du meilleur score au quiz s'y ajoute */
     fiche?: string;
@@ -31,7 +31,7 @@ const { href, titre, sousTitre, pastille, theme, icone, delai, fiche, externe = 
             'card-enter group flex flex-col p-4 rounded-xl border bg-linear-to-br hover:shadow-2xl hover:-translate-y-2 hover:ring-2 transition-all duration-300 h-full',
             theme.carte,
         ]}
-        style={delai ? `animation-delay: ${delai}ms;` : undefined}>
+        style={`--entree-d: ${delai}ms;`}>
         <div class="flex justify-between items-start">
             <svg
                 class:list={['shrink-0 text-3xl group-hover:scale-110 transition-transform duration-300', theme.accent]}

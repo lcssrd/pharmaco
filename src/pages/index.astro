@@ -19,10 +19,12 @@ const coupure = SITE.nom.lastIndexOf(' ');
 const nomDebut = SITE.nom.slice(0, coupure);
 const nomFin = SITE.nom.slice(coupure + 1);
 
-// Les cartes apparaissent l'une après l'autre (50 ms d'écart, au plus 650 ms)
-const ECART_ANIMATION_MS = 50;
-const DELAI_MAX_MS = 650;
-const delai = (rang: number): number => Math.min(rang * ECART_ANIMATION_MS, DELAI_MAX_MS);
+// Entrée de l'accueil (global.css, classe .entree) : les cartes montent l'une après l'autre,
+// après le titre et la recherche (à partir de 320 ms, 40 ms d'écart, au plus 800 ms)
+const DEBUT_CARTES_MS = 320;
+const ECART_ANIMATION_MS = 40;
+const DELAI_MAX_MS = 800;
+const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_ANIMATION_MS, DELAI_MAX_MS);
 ---
 
 <BaseLayout
@@ -32,6 +34,32 @@ const delai = (rang: number): number => Math.min(rang * ECART_ANIMATION_MS, DELA
     ogDescription="Toutes les fiches de pharmaco pour valider l'UE 2.11. Gratuit et accessible."
     ogType="website"
     page="index.html">
+    <Fragment slot="head">
+        <!-- Avant le premier affichage : l'entrée animée ne se joue qu'à la première ouverture
+             dans l'onglet. Si l'accueil arrive par le fondu enchaîné entre pages (retour depuis
+             une fiche), c'est lui qui anime : l'entrée ne s'y ajoute pas. -->
+        <script is:inline>
+            {
+                let dejaVue = false;
+                try {
+                    dejaVue = sessionStorage.getItem('pharmaco-entree') === '1';
+                    sessionStorage.setItem('pharmaco-entree', '1');
+                } catch {
+                    // Stockage indisponible : on ne sait pas si l'entrée a déjà été vue, elle se joue.
+                }
+                if (!dejaVue) {
+                    document.documentElement.classList.add('entree');
+                    window.addEventListener(
+                        'pagereveal',
+                        (event) => {
+                            if (event.viewTransition) document.documentElement.classList.remove('entree');
+                        },
+                        { once: true },
+                    );
+                }
+            }
+        </script>
+    </Fragment>
     <header class="w-full max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex justify-end pt-3 sm:pt-4">
             <MenuSites />
@@ -41,8 +69,8 @@ const delai = (rang: number): number => Math.min(rang * ECART_ANIMATION_MS, DELA
             <div class="flex flex-col items-end">
                 <!-- Deux lignes : la boîte du titre prend la largeur de la plus longue, la signature s'y cale -->
                 <h1 class="font-titre font-semibold text-encre text-[clamp(2.25rem,7vw,4.75rem)] leading-[0.98] tracking-[-0.02em]">
-                    <span class="block">{`${nomDebut} `}</span>
-                    <span class="block text-pharma">{nomFin}</span>
+                    <span class="accueil-titre-debut block">{`${nomDebut} `}</span>
+                    <span class="accueil-titre-fin block text-pharma">{nomFin}</span>
                 </h1>
                 <!-- « par Eidos-Simul.fr », la même signature que sous le titre de Skopéo -->
                 <p class="signature-amorce mt-4 sm:mt-5 mr-[0.15em] text-[clamp(0.95rem,1.8vw,1.15rem)] leading-none whitespace-nowrap">
