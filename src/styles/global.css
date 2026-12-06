@@ -29,16 +29,21 @@
     --color-controle: #f1f4f8;
     --color-controle-survol: #e3e9f0;
     --color-glace: #f7fafc;
-    /* Couleur de chaque site de la famille Eidos-Simul (Pharmaco : bleu) */
-    --color-pharma: #485bff;
-    --color-pharma-doux: #b6bdff;
+    /* Couleur de chaque site de la famille Eidos-Simul, la même dans le menu des 4 sites (06/12) :
+       Pharmaco orange oklch(0.65 0.17 50), Eidos sarcelle, Skopéo bleu, Praxis framboise.
+       Orange : 3,4 pour 1 sur blanc, pour les grands textes, les icônes et les contours ;
+       encre oklch(0.56 0.14 50) : 4,9 pour 1, pour le texte courant et sous un texte blanc. */
+    --color-pharma: #de6907;
+    --color-pharma-encre: #b35713;
+    --color-pharma-doux: #fac3a5;
     --color-eidos: #00a693;
-    --color-scope: #fe6346;
+    --color-scope: #485bff;
+    --color-praxis: #ce2a81;
 
     --shadow-pastille: 0 0 24px rgb(0 0 0 / 0.12);
     --shadow-pastille-survol: 0 0 36px rgb(0 0 0 / 0.2);
     --shadow-feuille: 0 0 36px rgb(50 57 78 / 0.1);
-    --shadow-bleu: 8px 10px 16px rgb(72 91 255 / 0.2);
+    --shadow-pharma: 8px 10px 16px rgb(222 105 7 / 0.2);
 
     --ease-sortie: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-rebond: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -128,7 +133,7 @@
         z-index: 100;
         padding: 0.75rem 1.25rem;
         border-radius: 999px;
-        background: var(--color-pharma);
+        background: var(--color-pharma-encre);
         color: var(--color-white);
         font-weight: 600;
         transition: top 0.2s;
@@ -137,7 +142,7 @@
     /* L'ombre n'apparaît qu'au focus : hors de l'écran, elle déborderait en haut de la page */
     .lien-evitement:focus {
         top: 1rem;
-        box-shadow: var(--shadow-bleu);
+        box-shadow: var(--shadow-pharma);
     }
 
     /* Onglet affiché : apparition en fondu */
@@ -161,7 +166,7 @@
         margin-right: 0.6em;
         vertical-align: middle;
         border-radius: 2px;
-        background: linear-gradient(90deg, rgb(182 189 255 / 0), var(--color-pharma-doux));
+        background: linear-gradient(90deg, rgb(250 195 165 / 0), var(--color-pharma-doux));
     }
 
     /* Barre collante des fiches : bouton « Toutes les fiches », pastille blanche à icône ronde */
@@ -197,7 +202,7 @@
         flex: none;
         border-radius: 50%;
         background: var(--color-pharma);
-        box-shadow: 4px 5px 10px rgb(72 91 255 / 0.25);
+        box-shadow: 4px 5px 10px rgb(222 105 7 / 0.25);
         color: var(--color-white);
         transition: transform 0.25s var(--ease-sortie);
     }
@@ -287,9 +292,9 @@
         fill: var(--color-pharma);
     }
 
-    .menu-sites-bouton:hover .menu-sites-point--reste,
-    .menu-sites-bouton[aria-expanded='true'] .menu-sites-point--reste {
-        fill: var(--color-brume);
+    .menu-sites-bouton:hover .menu-sites-point--praxis,
+    .menu-sites-bouton[aria-expanded='true'] .menu-sites-point--praxis {
+        fill: var(--color-praxis);
     }
 
     .menu-sites-bouton[aria-expanded='true'] .menu-sites-points {
@@ -361,13 +366,13 @@
         width: 24px;
         height: 2px;
         border-radius: 2px;
-        background: linear-gradient(90deg, rgb(182 189 255 / 0), var(--color-pharma-doux));
+        background: linear-gradient(90deg, rgb(250 195 165 / 0), var(--color-pharma-doux));
     }
 
     /* Pastille d'un site (même dessin que sur Eidos-Simul et Skopéo). --c : couleur du site */
     .pastille-site {
         --c: var(--color-pharma);
-        --c-doux: rgb(72 91 255 / 0.12);
+        --c-doux: rgb(222 105 7 / 0.14);
         position: relative;
         display: flex;
         align-items: center;
@@ -401,7 +406,7 @@
 
     .pastille-site--scope {
         --c: var(--color-scope);
-        --c-doux: rgb(254 99 70 / 0.14);
+        --c-doux: rgb(72 91 255 / 0.12);
     }
 
     .pastille-site__icone {
