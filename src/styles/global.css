@@ -150,7 +150,7 @@
         animation: apparition 0.5s ease-in-out;
     }
 
-    /* Entrée de l'accueil, seulement à la première ouverture dans l'onglet : la classe .entree
+    /* Entrée de l'accueil, à chaque affichage de la page, retour compris : la classe .entree
        est posée dans <head> par index.astro. Même base que Praxis et Skopéo : chaque bloc monte
        de 18 px en fondu, 0,8 s, courbe --ease-sortie, l'un après l'autre ; le mot orange
        « pharmacologie » se découvre de gauche à droite, puis les cartes montent en cascade

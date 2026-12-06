@@ -35,28 +35,20 @@ const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_
     ogType="website"
     page="index.html">
     <Fragment slot="head">
-        <!-- Avant le premier affichage : l'entrée animée ne se joue qu'à la première ouverture
-             dans l'onglet. Si l'accueil arrive par le fondu enchaîné entre pages (retour depuis
-             une fiche), c'est lui qui anime : l'entrée ne s'y ajoute pas. -->
+        <!-- Avant le premier affichage : l'entrée animée se joue à chaque affichage de l'accueil,
+             retour depuis une fiche compris (elle se joue alors dans le fondu enchaîné). -->
         <script is:inline>
             {
-                let dejaVue = false;
-                try {
-                    dejaVue = sessionStorage.getItem('pharmaco-entree') === '1';
-                    sessionStorage.setItem('pharmaco-entree', '1');
-                } catch {
-                    // Stockage indisponible : on ne sait pas si l'entrée a déjà été vue, elle se joue.
-                }
-                if (!dejaVue) {
-                    document.documentElement.classList.add('entree');
-                    window.addEventListener(
-                        'pagereveal',
-                        (event) => {
-                            if (event.viewTransition) document.documentElement.classList.remove('entree');
-                        },
-                        { once: true },
-                    );
-                }
+                const racine = document.documentElement;
+                racine.classList.add('entree');
+                // Retour par l'historique depuis le cache du navigateur : la page revient telle
+                // qu'on l'a quittée, on relance l'entrée (le recalcul forcé la fait repartir de zéro).
+                window.addEventListener('pageshow', (event) => {
+                    if (!event.persisted) return;
+                    racine.classList.remove('entree');
+                    void racine.offsetWidth;
+                    racine.classList.add('entree');
+                });
             }
         </script>
     </Fragment>
