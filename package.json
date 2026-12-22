@@ -33,7 +33,7 @@
         "eslint-plugin-jsx-a11y-x": "0.2.0",
         "globals": "17.14.0",
         "lucide": "1.81.0",
-        "node-html-parser": "9.0.7",
+        "node-html-parser": "9.0.22",
         "prettier": "3.10.1",
         "prettier-plugin-astro": "1.1.2",
         "tailwindcss": "4.3.5",
