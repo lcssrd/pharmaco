@@ -30,7 +30,7 @@
     --color-controle-survol: #e3e9f0;
     --color-glace: #f7fafc;
     /* Couleur de chaque site de la famille Eidos-Simul, la même dans tous les menus (06/12) :
-       Pharmaco orange oklch(0.65 0.17 50), Eidos sarcelle, Skopéo bleu, Praxis framboise,
+       Pharmaco orange oklch(0.65 0.17 50), Eidos sarcelle, Skopéo bleu,
        La chambre des erreurs bleu nuit (23/12).
        Orange : 3,4 pour 1 sur blanc, pour les grands textes, les icônes et les contours ;
        encre oklch(0.56 0.14 50) : 4,9 pour 1, pour le texte courant et sous un texte blanc. */
@@ -39,7 +39,6 @@
     --color-pharma-doux: #fac3a5;
     --color-eidos: #00a693;
     --color-scope: #485bff;
-    --color-praxis: #ce2a81;
     --color-chambre: #223b6c;
 
     --shadow-pastille: 0 0 24px rgb(0 0 0 / 0.12);
@@ -337,11 +336,6 @@
     .menu-sites-bouton:hover .menu-sites-point--pharma,
     .menu-sites-bouton[aria-expanded='true'] .menu-sites-point--pharma {
         fill: var(--color-pharma);
-    }
-
-    .menu-sites-bouton:hover .menu-sites-point--praxis,
-    .menu-sites-bouton[aria-expanded='true'] .menu-sites-point--praxis {
-        fill: var(--color-praxis);
     }
 
     .menu-sites-bouton:hover .menu-sites-point--chambre,
