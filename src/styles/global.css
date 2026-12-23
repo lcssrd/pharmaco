@@ -29,8 +29,9 @@
     --color-controle: #f1f4f8;
     --color-controle-survol: #e3e9f0;
     --color-glace: #f7fafc;
-    /* Couleur de chaque site de la famille Eidos-Simul, la même dans le menu des 4 sites (06/12) :
-       Pharmaco orange oklch(0.65 0.17 50), Eidos sarcelle, Skopéo bleu, Praxis framboise.
+    /* Couleur de chaque site de la famille Eidos-Simul, la même dans tous les menus (06/12) :
+       Pharmaco orange oklch(0.65 0.17 50), Eidos sarcelle, Skopéo bleu, Praxis framboise,
+       La chambre des erreurs bleu nuit (23/12).
        Orange : 3,4 pour 1 sur blanc, pour les grands textes, les icônes et les contours ;
        encre oklch(0.56 0.14 50) : 4,9 pour 1, pour le texte courant et sous un texte blanc. */
     --color-pharma: #de6907;
@@ -39,6 +40,7 @@
     --color-eidos: #00a693;
     --color-scope: #485bff;
     --color-praxis: #ce2a81;
+    --color-chambre: #223b6c;
 
     --shadow-pastille: 0 0 24px rgb(0 0 0 / 0.12);
     --shadow-pastille-survol: 0 0 36px rgb(0 0 0 / 0.2);
@@ -342,6 +344,11 @@
         fill: var(--color-praxis);
     }
 
+    .menu-sites-bouton:hover .menu-sites-point--chambre,
+    .menu-sites-bouton[aria-expanded='true'] .menu-sites-point--chambre {
+        fill: var(--color-chambre);
+    }
+
     .menu-sites-bouton[aria-expanded='true'] .menu-sites-points {
         transform: rotate(45deg);
     }
@@ -454,6 +461,11 @@
         --c-doux: rgb(72 91 255 / 0.12);
     }
 
+    .pastille-site--chambre {
+        --c: var(--color-chambre);
+        --c-doux: rgb(34 59 108 / 0.12);
+    }
+
     .pastille-site__icone {
         width: 40px;
         height: 40px;
@@ -545,6 +557,10 @@
 
     .menu-sites-element:nth-child(3) {
         --d: 0.16s;
+    }
+
+    .menu-sites-element:nth-child(4) {
+        --d: 0.22s;
     }
 
     /* Bloc dépliable (<details class="depliant">) : sans le triangle natif, ouverture animée
