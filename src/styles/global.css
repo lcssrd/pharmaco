@@ -8,6 +8,8 @@
 @import './couleurs.css';
 /* Bouton « Contacter le créateur » et son menu */
 @import './contact.css' layer(components);
+/* Barre du haut : logo, liens, menu des sites */
+@import './barre.css' layer(components);
 
 @theme {
     /* Les caractères absents d'Inter (flèches, ①, ✓...) s'affichent avec la police de secours */
@@ -99,7 +101,7 @@
         /* Garde la barre de défilement visible pour éviter les décalages de mise en page */
         overflow-y: scroll;
         /* Une ancre atteinte (#contenu, passage trouvé par la recherche) ne passe pas sous la barre collante */
-        scroll-padding-top: 5rem;
+        scroll-padding-top: 5.75rem;
     }
 
     /* Fond blanc uni (aussi dans manifest.webmanifest) */
@@ -186,16 +188,11 @@
         .entree .accueil-recherche {
             --entree-d: 0.24s;
         }
-
-        .entree .contacter,
-        .entree .menu-sites-bouton {
-            animation: entree-fondu 0.6s ease 0.55s backwards;
-        }
     }
 
     /* Mouvement réduit : un simple fondu, sans déplacement */
     @media (prefers-reduced-motion: reduce) {
-        .entree header,
+        .entree .accueil-tete,
         .entree main {
             animation: entree-fondu 0.4s ease backwards;
         }

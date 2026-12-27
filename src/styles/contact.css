@@ -35,33 +35,37 @@
     outline: 3px solid var(--color-pharma);
     outline-offset: 2px;
 }
-/* Très petits téléphones : l'icône seule (le nom du bouton reste lu par les lecteurs d'écran) */
-@media (max-width: 359px) {
-    .contacter {
-        width: 44px;
-        padding: 0;
-        justify-content: center;
-    }
-    .contacter span {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-    }
-}
-
+/* Le bouton est dans le pied de page : le panneau s'ouvre vers le haut */
 .menu-contact {
     position: relative;
+    display: inline-block;
 }
 .menu-contact .menu-sites-panneau {
-    transform-origin: calc(100% - 113px) -8px;
+    top: auto;
+    bottom: calc(100% + 12px);
+    transform-origin: calc(100% - 113px) calc(100% + 8px);
 }
-/* Téléphones : le panneau s'aligne sur le menu des sites, pour ne pas sortir de l'écran */
-@media (max-width: 479px) {
+.menu-contact [aria-expanded='false'] + .menu-sites-panneau {
+    transform: translateY(10px) scale(0.86);
+}
+/* Pied de page en colonne : le panneau est centré sur le bouton */
+@media (max-width: 767px) {
     .menu-contact .menu-sites-panneau {
-        right: -62px;
-        transform-origin: calc(100% - 169px) -8px;
+        right: auto;
+        left: 50%;
+        translate: -50% 0;
+        transform-origin: 50% calc(100% + 8px);
+    }
+}
+/* Très petits téléphones : « Envoyer un e-mail » reste sur une ligne */
+@media (max-width: 339px) {
+    .menu-contact .pastille-site {
+        gap: 8px;
+        padding-right: 8px;
+    }
+    .menu-contact .pastille-site__nom {
+        font-size: 17px;
+        white-space: nowrap;
     }
 }
 .menu-contact .pastille-site--linkedin {

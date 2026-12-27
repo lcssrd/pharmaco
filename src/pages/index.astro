@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Barre from '../components/Barre.astro';
 import CarteAccueil from '../components/accueil/CarteAccueil.astro';
 import Recherche from '../components/accueil/Recherche.astro';
 import ContactCreateur from '../components/ContactCreateur.astro';
-import MenuSites from '../components/MenuSites.astro';
 import ParEidosSimul from '../components/ParEidosSimul.astro';
 import PiedDePage from '../components/PiedDePage.astro';
 import Signature from '../components/Signature.astro';
@@ -34,7 +34,8 @@ const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_
     ogTitre="Pharmacologie IFSI - Les essentiels"
     ogDescription="Toutes les fiches de pharmaco pour valider l'UE 2.11. Gratuit et accessible."
     ogType="website"
-    page="index.html">
+    page="index.html"
+    classeHtml="scroll-smooth">
     <Fragment slot="head">
         <!-- Avant le premier affichage : l'entrée animée se joue à chaque affichage de l'accueil,
              retour depuis une fiche compris (elle se joue alors dans le fondu enchaîné). -->
@@ -53,16 +54,14 @@ const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_
             }
         </script>
     </Fragment>
-    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex justify-end gap-3 pt-3 sm:pt-4">
-            <ContactCreateur />
-            <MenuSites />
-        </div>
+    <Barre accueil />
+
+    <div class="accueil-tete container mx-auto max-w-7xl px-6">
         <!-- Titre et signature calée sous sa fin, comme l'accueil de Skopéo -->
-        <div class="flex justify-center pt-2 pb-8 sm:pt-4 sm:pb-12 text-center">
+        <div class="flex justify-center pt-16 pb-8 sm:pt-24 sm:pb-12 text-center">
             <div class="flex flex-col items-end">
                 <!-- Deux lignes : la boîte du titre prend la largeur de la plus longue, la signature s'y cale -->
-                <h1 class="font-titre font-semibold text-encre text-[clamp(2.25rem,7vw,4.75rem)] leading-[0.98] tracking-[-0.02em]">
+                <h1 class="font-titre font-semibold text-encre text-3xl md:text-4xl lg:text-5xl xl:text-6xl leading-[1.15] tracking-tight">
                     <span class="accueil-titre-debut block">{`${nomDebut} `}</span>
                     <span class="accueil-titre-fin block text-pharma">{nomFin}</span>
                 </h1>
@@ -72,9 +71,9 @@ const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_
                 </p>
             </div>
         </div>
-    </header>
+    </div>
 
-    <main id="contenu" class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-12 md:pb-16 grow">
+    <main id="contenu" class="container mx-auto max-w-7xl px-6 pb-12 md:pb-16 grow">
         <Recherche />
 
         <ul
@@ -111,7 +110,7 @@ const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_
         <p class="text-sm">
             <Signature version />
         </p>
-        <p slot="droite" class="text-xs text-attenue">
+        <p class="mt-1.5 text-xs text-attenue">
             Contenu sous licence{' '}
             <a
                 href={SITE.licence.url}
@@ -121,6 +120,7 @@ const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_
                 {SITE.licence.nom}
             </a>
         </p>
+        <ContactCreateur slot="droite" />
     </PiedDePage>
 
     <script>

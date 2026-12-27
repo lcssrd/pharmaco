@@ -1,0 +1,114 @@
+/* ——— Barre du haut : même composition que celle d'Eidos-Simul ———
+   Logo, nom et sous-titre à gauche ; liens et menu des sites à droite. */
+.barre {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--color-controle-survol);
+    background: rgb(255 255 255 / 0.95);
+    backdrop-filter: blur(12px);
+}
+.barre__large {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+}
+
+.marque-site {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    border-radius: 12px;
+    color: var(--color-encre);
+}
+.marque-site__logo {
+    flex: none;
+    transition: transform 0.25s var(--ease-sortie);
+}
+.marque-site:hover .marque-site__logo {
+    transform: scale(1.05);
+}
+.marque-site__texte {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.marque-site__nom {
+    font-family: var(--font-titre);
+    font-size: 20px;
+    line-height: 25px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.marque-site__sous {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--color-pharma-encre);
+    white-space: nowrap;
+}
+
+.barre__liens {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.6vw, 24px);
+    margin-left: auto;
+}
+.barre__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-encre);
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+.barre__lien:hover,
+.barre__lien[aria-current='page'] {
+    color: var(--color-pharma-encre);
+}
+.barre__lien[aria-current='page'] {
+    font-weight: 600;
+}
+.marque-site:focus-visible,
+.barre__lien:focus-visible {
+    outline: 3px solid var(--color-pharma);
+    outline-offset: 2px;
+}
+
+/* Téléphones : le logo ramène à l'accueil, où se trouve la recherche ; le bouton de retour garde
+   son icône (son nom reste lu par les lecteurs d'écran) */
+@media (max-width: 639px) {
+    .barre__large {
+        gap: 12px;
+    }
+    .barre__lien {
+        display: none;
+    }
+    .barre .bouton-retour {
+        padding: 0.25rem;
+    }
+    .bouton-retour__texte {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+@media (max-width: 359px) {
+    .marque-site__sous {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .marque-site__logo {
+        transition: none;
+    }
+}
