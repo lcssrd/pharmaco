@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CarteAccueil from '../components/accueil/CarteAccueil.astro';
 import Recherche from '../components/accueil/Recherche.astro';
+import ContactCreateur from '../components/ContactCreateur.astro';
 import MenuSites from '../components/MenuSites.astro';
 import ParEidosSimul from '../components/ParEidosSimul.astro';
 import PiedDePage from '../components/PiedDePage.astro';
@@ -53,7 +54,8 @@ const delai = (rang: number): number => Math.min(DEBUT_CARTES_MS + rang * ECART_
         </script>
     </Fragment>
     <header class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex justify-end pt-3 sm:pt-4">
+        <div class="flex justify-end gap-3 pt-3 sm:pt-4">
+            <ContactCreateur />
             <MenuSites />
         </div>
         <!-- Titre et signature calée sous sa fin, comme l'accueil de Skopéo -->

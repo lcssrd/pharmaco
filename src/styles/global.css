@@ -6,6 +6,8 @@
 @import 'tailwindcss' source('..');
 /* Palette d'origine du site (Tailwind 3), conservée pour ne pas changer l'apparence */
 @import './couleurs.css';
+/* Bouton « Contacter le créateur » et sa fenêtre */
+@import './contact.css' layer(components);
 
 @theme {
     /* Les caractères absents d'Inter (flèches, ①, ✓...) s'affichent avec la police de secours */
@@ -185,6 +187,7 @@
             --entree-d: 0.24s;
         }
 
+        .entree .contacter,
         .entree .menu-sites-bouton {
             animation: entree-fondu 0.6s ease 0.55s backwards;
         }

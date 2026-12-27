@@ -1,0 +1,223 @@
+/* ——— « Contacter le créateur » : bouton et carte de visite, même dessin que sur Zétéo ——— */
+.contacter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 20px 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-white);
+    box-shadow: var(--shadow-pastille);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-encre);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        box-shadow 0.25s ease,
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.contacter svg {
+    flex: none;
+    color: var(--color-pharma);
+}
+.contacter:hover {
+    box-shadow: 0 0 36px rgb(0 0 0 / 0.2);
+}
+.contacter:active {
+    transform: scale(0.96);
+}
+.contacter:focus-visible,
+.contact :focus-visible {
+    outline: 3px solid var(--color-pharma);
+    outline-offset: 2px;
+}
+/* Très petits téléphones : l'icône seule (le nom du bouton reste lu par les lecteurs d'écran) */
+@media (max-width: 359px) {
+    .contacter {
+        width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
+    .contacter span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+}
+
+/* Une seule marge (24 px, 20 sur téléphone) autour du titre, de la carte et des boutons */
+.contact {
+    --marge: 24px;
+    width: min(85.6mm + 2 * var(--marge), 100vw - 24px);
+    max-width: none;
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: var(--marge);
+    border: 0;
+    border-radius: 24px;
+    background: var(--color-white);
+    box-shadow: 0 30px 90px rgb(20 26 40 / 0.4);
+    color: var(--color-encre);
+    overflow: auto;
+}
+@media (max-width: 400px) {
+    .contact {
+        --marge: 20px;
+    }
+}
+.contact[open] {
+    animation: contact-ouvre 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact::backdrop {
+    background: rgb(28 34 50 / 0.5);
+}
+.contact[open]::backdrop {
+    animation: contact-voile 0.25s ease-out;
+}
+.contact__tete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.contact__titre {
+    margin: 0;
+    font-family: var(--font-titre);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.12;
+}
+.contact__fermer {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-controle);
+    color: inherit;
+    cursor: pointer;
+}
+.contact__fermer:hover {
+    background: var(--color-controle-survol);
+}
+.contact__choix {
+    display: grid;
+    gap: 8px;
+    margin-top: var(--marge);
+}
+.contact__lien {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--color-pharma) 9%, var(--color-white));
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-encre);
+    text-decoration: none;
+    transition: background 0.25s ease;
+}
+.contact__lien:hover {
+    background: color-mix(in srgb, var(--color-pharma) 17%, var(--color-white));
+    color: var(--color-encre);
+}
+.contact__lien--premier {
+    background: var(--color-pharma-encre);
+    color: #ffffff;
+}
+.contact__lien--premier:hover {
+    background: #954710;
+    color: #ffffff;
+}
+
+/* Carte de visite : dimensions réelles d'une carte bancaire (85,60 × 53,98 mm) */
+.carte-visite {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: min(85.6mm, 100%);
+    aspect-ratio: 85.6 / 53.98;
+    margin-inline: auto;
+    padding: 24px;
+    border-radius: 12px;
+    background:
+        radial-gradient(90% 120% at 100% 0%, rgb(222 105 7 / 0.75), transparent 62%),
+        linear-gradient(to bottom right, #b35713, #7c3a0a);
+    box-shadow: 0 6px 14px -6px rgb(124 58 10 / 0.45);
+    color: #ffffff;
+    overflow: hidden;
+}
+.carte-visite p {
+    margin: 0;
+}
+.carte-visite__motif {
+    position: absolute;
+    z-index: -1;
+    top: 6%;
+    right: -5%;
+    width: 60%;
+    height: auto;
+    opacity: 0.15;
+}
+.carte-visite .carte-visite__site {
+    font-family: var(--font-titre);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+.carte-visite .carte-visite__par {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #ffe9dc;
+}
+.carte-visite .carte-visite__nom {
+    margin-top: auto;
+    font-family: var(--font-titre);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+}
+.carte-visite .carte-visite__courriel {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #ffe9dc;
+    user-select: all;
+}
+
+@keyframes contact-ouvre {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+@keyframes contact-voile {
+    from {
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .contact[open],
+    .contact[open]::backdrop {
+        animation: none;
+    }
+    .contacter {
+        transition: none;
+    }
+}

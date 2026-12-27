@@ -1,0 +1,83 @@
+---
+/**
+ * « Contacter le créateur » : bouton de l'accueil et fenêtre à la carte de visite (courriel,
+ * LinkedIn), même dessin que sur Zétéo et Skopéo. Styles dans src/styles/contact.css.
+ */
+---
+
+<button type="button" class="contacter" aria-haspopup="dialog" data-contact>
+    <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+        <path d="m4 7.5 8 6 8-6"></path>
+    </svg>
+    <span>Contacter le créateur</span>
+</button>
+
+<dialog id="contact" class="contact" aria-labelledby="contact-titre">
+    <div class="contact__tete">
+        <h2 id="contact-titre" class="contact__titre">
+            Contacter le créateur
+        </h2>
+        <button type="button" class="contact__fermer" aria-label="Fermer" data-contact-fermer>
+            <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"></path>
+            </svg>
+        </button>
+    </div>
+    <div class="carte-visite">
+        <svg
+            class="carte-visite__motif"
+            viewBox="2 2 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M10.6 19.4a4.9 4.9 0 0 1-6.9-6.9l8.8-8.8a4.9 4.9 0 0 1 6.9 6.9z"></path>
+            <path d="M8.1 8.1l7.8 7.8"></path>
+        </svg>
+        <p class="carte-visite__site">Pharmaco</p>
+        <p class="carte-visite__par">par Eidos-Simul.fr</p>
+        <p class="carte-visite__nom">Lucas Séraudie</p>
+        <p class="carte-visite__courriel">lucas.seraudie@eidos-simul.fr</p>
+    </div>
+    <div class="contact__choix">
+        <a
+            class="contact__lien contact__lien--premier"
+            href="mailto:lucas.seraudie@eidos-simul.fr?subject=Question%20sur%20Pharmaco">
+            Envoyer un e-mail
+        </a>
+        <a
+            class="contact__lien"
+            href="https://www.linkedin.com/in/lucas-s%C3%A9raudie-1858ba14b/"
+            target="_blank"
+            rel="noopener noreferrer">
+            Profil LinkedIn
+        </a>
+    </div>
+</dialog>
+
+<script>
+    import { initialiserContact } from '../scripts/contact';
+
+    const fenetre = document.querySelector<HTMLDialogElement>('#contact');
+    if (fenetre) initialiserContact(fenetre);
+</script>
