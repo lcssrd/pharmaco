@@ -104,6 +104,6 @@ const SITES: readonly SiteEidos[] = [
 <script>
     import { initialiserMenuSites } from '../scripts/menu-sites';
 
-    const menu = document.querySelector<HTMLElement>('[data-menu-sites]');
-    if (menu) initialiserMenuSites(menu);
+    // Le menu « Contacter le créateur » de l'accueil porte le même attribut
+    document.querySelectorAll<HTMLElement>('[data-menu-sites]').forEach(initialiserMenuSites);
 </script>

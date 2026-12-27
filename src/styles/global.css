@@ -6,7 +6,7 @@
 @import 'tailwindcss' source('..');
 /* Palette d'origine du site (Tailwind 3), conservée pour ne pas changer l'apparence */
 @import './couleurs.css';
-/* Bouton « Contacter le créateur » et sa fenêtre */
+/* Bouton « Contacter le créateur » et son menu */
 @import './contact.css' layer(components);
 
 @theme {
@@ -386,7 +386,7 @@
             visibility 0s linear 0.22s;
     }
 
-    .menu-sites-bouton[aria-expanded='true'] + .menu-sites-panneau {
+    [aria-expanded='true'] + .menu-sites-panneau {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
@@ -524,7 +524,7 @@
         transition: transform 0.2s ease;
     }
 
-    .menu-sites-bouton[aria-expanded='true'] + .menu-sites-panneau .menu-sites-element {
+    [aria-expanded='true'] + .menu-sites-panneau .menu-sites-element {
         opacity: 1;
         transform: translateX(0) scale(1);
         transition:
@@ -532,14 +532,14 @@
             transform 0.6s var(--ease-rebond) var(--d, 0s);
     }
 
-    .menu-sites-bouton[aria-expanded='true'] + .menu-sites-panneau .menu-sites-element:hover {
+    [aria-expanded='true'] + .menu-sites-panneau .menu-sites-element:hover {
         transform: translateY(-3px);
         transition:
             transform 0.25s ease,
             box-shadow 0.25s ease;
     }
 
-    .menu-sites-bouton[aria-expanded='true'] + .menu-sites-panneau .pastille-site__icone {
+    [aria-expanded='true'] + .menu-sites-panneau .pastille-site__icone {
         transform: scale(1) rotate(0deg);
         transition: transform 0.55s var(--ease-rebond) calc(var(--d, 0s) + 0.08s);
     }
